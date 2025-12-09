@@ -24,13 +24,13 @@ export default function Quiz({ quiz }) {
   };
 
   return (
-    <div>
+    <>
       <Question 
         question={quiz.questions[currentIndex]} 
         onAnswer={handleAnswer}
         currentQuestion={currentIndex + 1}
         totalQuestions={quiz.questions.length}
       />
-    </div>
+    </>
   );
 }
