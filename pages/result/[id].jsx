@@ -54,7 +54,7 @@ export default function ResultPage() {
         <div style={{
           textAlign: 'center',
           margin: '2rem 0',
-          padding: '2rem',
+          padding: '2.5rem 2rem',
           backgroundColor: '#f8f9ff',
           borderRadius: '12px',
           borderLeft: '4px solid #667eea'
