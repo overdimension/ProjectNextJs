@@ -6,7 +6,7 @@ export default function Home() {
     <div className="container">
       <div className="header">
         <h1>🧠 Quiz Master</h1>
-        <p style={{ color: 'white', fontSize: '1.1rem', marginTop: '1rem' }}>Test your knowledge across different topics</p>
+        <p style={{ color: 'white', fontSize: '1.1rem', marginTop: '1rem' }}>Challenge yourself with our interactive quizzes</p>
       </div>
       <div className="quiz-list">
         {quizzes.map((quiz) => (
