@@ -22,7 +22,7 @@ export default function QuizPage() {
 
   return (
     <div className="container">
-      <Link href="/" style={{ alignSelf: 'flex-start', marginBottom: '2rem', color: 'white' }}>← Back to Home</Link>
+      <Link href="/" style={{ alignSelf: 'flex-start', marginBottom: '2rem', color: 'white', fontSize: '1rem' }}>← Back to Home</Link>
       <div className="quiz-container">
         <h1 style={{ color: '#333' }}>{quiz.title}</h1>
         <Quiz quiz={quiz} />
