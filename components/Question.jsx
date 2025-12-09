@@ -18,7 +18,7 @@ export default function Question({ question, onAnswer, currentQuestion, totalQue
   return (
     <div>
       <div style={{ marginBottom: '1.5rem' }}>
-        <p style={{ color: '#667eea', fontWeight: 'bold', fontSize: '0.95rem' }}>
+        <p style={{ color: '#667eea', fontWeight: 'bold', fontSize: '0.9rem' }}>
           Question {currentQuestion} of {totalQuestions}
         </p>
         <div style={{ width: '100%', height: '4px', backgroundColor: '#e0e0e0', borderRadius: '2px', overflow: 'hidden' }}>
