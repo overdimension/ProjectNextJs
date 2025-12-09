@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1",
+    "title": "Math Quiz",
+    "questions": [
+      {"question": "2 + 2 = ?", "options": ["3", "4", "5"], "answer": "4"},
+      {"question": "5 x 3 = ?", "options": ["8", "15", "10"], "answer": "15"}
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Science Quiz",
+    "questions": [
+      {"question": "Water formula?", "options": ["H2O", "CO2", "O2"], "answer": "H2O"},
+      {"question": "Sun is a?", "options": ["Planet", "Star", "Moon"], "answer": "Star"}
+    ]
+  }
+]
