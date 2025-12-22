@@ -1,3 +1,7 @@
+/* Global styles used across the app
+   - Colors, typography and generic components (buttons, containers)
+   - Specific quiz/result overrides are below
+*/
 * {
   box-sizing: border-box;
 }
@@ -163,4 +167,33 @@ a:hover {
 .link {
   color: #1976d2;
   text-decoration: underline;
+}
+/* Quiz/result specific tweaks */
+.quiz-container h1 {
+  color: #333;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.question {
+  margin: 1.5rem 0;
+}
+
+.question-title {
+  font-size: 1.25rem;
+  color: #333;
+  margin-bottom: 0.75rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quiz-meta {
+  text-align: right;
+  color: #666;
+  margin-top: 1rem;
+  font-weight: 600;
 }

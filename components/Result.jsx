@@ -6,7 +6,9 @@ export default function Result({ quizId, score }) {
   const [allResults, setAllResults] = useState([]);
   const router = useRouter();
 
-  // Отправка текущего результата на сервер
+  // POST: отправляем текущий результат на сервер.
+  // В продакшене это должен быть защищённый запрос к бэкенду с авторизацией, а
+  // также записью в БД. Здесь используется простой in-memory эндпоинт для примера.
   useEffect(() => {
     fetch('/api/results', {
       method: 'POST',
@@ -18,7 +20,7 @@ export default function Result({ quizId, score }) {
       .catch(() => setMessage('Error saving result'));
   }, [quizId, score]);
 
-  // Получение всех результатов с сервера
+  // GET: получаем все ранее сохранённые результаты (in-memory)
   useEffect(() => {
     fetch('/api/results')
       .then(res => res.json())
@@ -27,21 +29,38 @@ export default function Result({ quizId, score }) {
   }, []);
 
   return (
-    <div>
-      <h1>Quiz Result</h1>
-      <p>Your score: {score}</p>
-      <p>{message}</p>
+    <div className="quiz-container">
+      <div className="header">
+        <h1>Quiz Result</h1>
+      </div>
 
-      <h2>All Results:</h2>
-      <ul>
+      <p style={{ textAlign: 'center', fontSize: '1.5rem', marginBottom: '1rem' }}>
+        Your score: {score}
+      </p>
+      <p style={{ textAlign: 'center', marginBottom: '2rem' }}>{message}</p>
+
+      <h2 style={{ textAlign: 'center', marginBottom: '1rem' }}>All Results:</h2>
+      <ul style={{ maxWidth: '400px', margin: '0 auto', padding: 0 }}>
         {allResults.map((r, idx) => (
-          <li key={idx}>
+          <li
+            key={idx}
+            style={{
+              backgroundColor: '#f5f5f5',
+              padding: '0.75rem 1rem',
+              borderRadius: '8px',
+              marginBottom: '0.5rem',
+              textAlign: 'center',
+              boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+            }}
+          >
             Quiz {r.quizId}: {r.score} points ({new Date(r.date).toLocaleString()})
           </li>
         ))}
       </ul>
 
-      <button onClick={() => router.push('/')}>Back to Home</button>
+      <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+        <button onClick={() => router.push('/')}>Back to Home</button>
+      </div>
     </div>
   );
 }

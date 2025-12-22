@@ -1,3 +1,6 @@
+// API handler для получения списка квизов. В этом примере данные берутся
+// из локального файла `data/quizzes.json`. В реальном приложении это будет
+// запрос к базе данных или внешнему API.
 import quizzes from '../../data/quizzes.json';
 
 export default function handler(req, res) {

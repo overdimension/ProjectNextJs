@@ -5,8 +5,9 @@ export default function QuizPage() {
   const router = useRouter();
   const { id } = router.query;
 
-  // Ждём, пока id станет доступен
+  // На этапе SSR/SSG `router.query.id` может быть ещё не заполнен — показываем Loading
   if (!id) return <div>Loading...</div>;
 
+  // Передаём id в компонент Quiz, который сделает fetch данных сам
   return <Quiz quizId={id} />;
 }
