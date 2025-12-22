@@ -6,7 +6,7 @@ export default function Result({ quizId, score }) {
   const [allResults, setAllResults] = useState([]);
   const router = useRouter();
 
-  // Отправка текущего результата
+  // Отправка текущего результата на сервер
   useEffect(() => {
     fetch('/api/results', {
       method: 'POST',
@@ -15,10 +15,10 @@ export default function Result({ quizId, score }) {
     })
       .then(res => res.json())
       .then(data => setMessage(data.message))
-      .catch(err => setMessage('Error saving result'));
+      .catch(() => setMessage('Error saving result'));
   }, [quizId, score]);
 
-  // Получение всех результатов
+  // Получение всех результатов с сервера
   useEffect(() => {
     fetch('/api/results')
       .then(res => res.json())
@@ -45,4 +45,3 @@ export default function Result({ quizId, score }) {
     </div>
   );
 }
-

@@ -9,12 +9,27 @@ export default function Quiz({ quizId }) {
   const router = useRouter();
 
   useEffect(() => {
-    if (!quizId) return; // ждем quizId
+    if (!quizId) return;
 
     fetch('/api/quizzes')
       .then(res => res.json())
       .then(data => {
-        const selectedQuiz = data.find(q => q.id.toString() === quizId);
+        // Приводим id к строке, чтобы совпадал с quizId
+        const raw = data.find(q => q.id.toString() === quizId);
+        if (!raw) {
+          setQuiz(null);
+          return;
+        }
+
+        // Нормализуем формат вопросов к тому, что ожидает компонент Question
+        const selectedQuiz = {
+          ...raw,
+          questions: (raw.questions || []).map(q => ({
+            text: q.text ?? q.question,
+            options: (q.options || []).map(opt => ({ text: opt, isCorrect: opt === q.answer }))
+          }))
+        };
+
         setQuiz(selectedQuiz);
       })
       .catch(err => console.error('Error fetching quiz:', err));
@@ -23,6 +38,8 @@ export default function Quiz({ quizId }) {
   if (!quiz) return <div>Loading quiz...</div>;
 
   const handleAnswer = (isCorrect) => {
+    // Рассчитываем следующий счёт синхронно, чтобы корректно передать его в результат
+    const nextScore = isCorrect ? score + 1 : score;
     if (isCorrect) setScore(prev => prev + 1);
 
     if (currentIndex < quiz.questions.length - 1) {
@@ -30,7 +47,7 @@ export default function Quiz({ quizId }) {
     } else {
       router.push({
         pathname: `/result/${quizId}`,
-        query: { score },
+        query: { score: nextScore },
       });
     }
   };
@@ -38,13 +55,8 @@ export default function Quiz({ quizId }) {
   return (
     <div>
       <h1>{quiz.title}</h1>
-      <Question 
-        question={quiz.questions[currentIndex]} 
-        onAnswer={handleAnswer} 
-      />
-      <p>
-        Question {currentIndex + 1} of {quiz.questions.length}
-      </p>
+      <Question question={quiz.questions[currentIndex]} onAnswer={handleAnswer} />
+      <p>Question {currentIndex + 1} of {quiz.questions.length}</p>
     </div>
   );
 }
